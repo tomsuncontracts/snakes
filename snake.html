@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SNAKE // CYBER GRID</title>
+  <link rel="stylesheet" href="snake.css" />
+</head>
+<body>
+
+  <header>
+    <h1>SNAKE <span>//</span> CYBER GRID</h1>
+  </header>
+
+  <div class="game-wrapper">
+
+    <!-- Left panel -->
+    <div class="panel">
+      <div class="stat-box">
+        <div class="stat-label">// SCORE</div>
+        <div class="stat-value" id="score">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">// BEST</div>
+        <div class="stat-value" id="highScore">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">// SPEED</div>
+        <div class="stat-value" id="level" style="font-size:1rem; letter-spacing:.1em">LV 1</div>
+        <div style="margin-top:8px" id="speedPips"></div>
+      </div>
+      <div class="controls-box">
+        <div class="stat-label">// CONTROLS</div>
+        <div class="key-hint">
+          <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> Move<br>
+          or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><br><br>
+          <kbd>Space</kbd> Start
+        </div>
+      </div>
+    </div>
+
+    <!-- Canvas -->
+    <div class="canvas-wrap">
+      <canvas id="gameCanvas"></canvas>
+
+      <!-- Start / Game-over overlay -->
+      <div class="overlay" id="overlay">
+        <div class="overlay-title" id="overlayTitle">CYBER SNAKE</div>
+        <div class="overlay-sub" id="overlaySub">INITIATE SEQUENCE</div>
+        <div class="overlay-score" id="overlayScore" style="display:none"></div>
+        <button class="btn" id="startBtn">START</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Mobile D-pad -->
+  <div class="dpad">
+    <div class="dpad-row">
+      <button class="dpad-btn" data-dir="ArrowUp">▲</button>
+    </div>
+    <div class="dpad-row">
+      <button class="dpad-btn" data-dir="ArrowLeft">◀</button>
+      <button class="dpad-btn" data-dir="ArrowDown">▼</button>
+      <button class="dpad-btn" data-dir="ArrowRight">▶</button>
+    </div>
+  </div>
+
+  <script src="snake.js"></script>
+</body>
+</html>

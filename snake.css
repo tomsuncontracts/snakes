@@ -1,0 +1,319 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&display=swap');
+
+:root {
+  --bg: #050a0e;
+  --grid: #0d1f2d;
+  --neon-green: #00ff88;
+  --neon-blue: #00cfff;
+  --neon-red: #ff2d55;
+  --neon-yellow: #ffd700;
+  --panel: rgba(0, 255, 136, 0.04);
+  --border: rgba(0, 255, 136, 0.2);
+  --text: #c8f7e0;
+  --dim: #3a6655;
+}
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--neon-green);
+  font-family: 'Share Tech Mono', monospace;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* Scanlines overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.08) 2px,
+    rgba(0, 0, 0, 0.08) 4px
+  );
+  pointer-events: none;
+  z-index: 100;
+}
+
+/* Vignette */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 60%, rgba(0,0,0,0.7) 100%);
+  pointer-events: none;
+  z-index: 99;
+}
+
+/* ── HEADER ── */
+header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 900;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  letter-spacing: 0.2em;
+  color: var(--neon-green);
+  text-shadow:
+    0 0 10px var(--neon-green),
+    0 0 30px var(--neon-green),
+    0 0 60px rgba(0,255,136,0.4);
+  animation: flicker 6s infinite;
+}
+
+h1 span {
+  color: var(--neon-blue);
+  text-shadow:
+    0 0 10px var(--neon-blue),
+    0 0 30px var(--neon-blue),
+    0 0 60px rgba(0,207,255,0.4);
+}
+
+@keyframes flicker {
+  0%, 95%, 100% { opacity: 1; }
+  96% { opacity: 0.85; }
+  97% { opacity: 1; }
+  98% { opacity: 0.7; }
+  99% { opacity: 1; }
+}
+
+/* ── LAYOUT ── */
+.game-wrapper {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+/* ── SIDE PANEL ── */
+.panel {
+  width: 160px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.stat-box {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 14px 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-box::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--neon-green), transparent);
+  animation: scanH 3s linear infinite;
+}
+
+@keyframes scanH {
+  0% { opacity: 0; transform: translateX(-100%); }
+  50% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(100%); }
+}
+
+.stat-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  color: var(--dim);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.stat-value {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--neon-green);
+  text-shadow: 0 0 10px var(--neon-green);
+}
+
+.controls-box {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 14px 12px;
+}
+
+.controls-box .stat-label {
+  margin-bottom: 10px;
+}
+
+.key-hint {
+  font-size: 0.7rem;
+  color: var(--dim);
+  line-height: 1.9;
+}
+
+.key-hint kbd {
+  display: inline-block;
+  background: rgba(0, 255, 136, 0.1);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 0px 5px;
+  color: var(--neon-green);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.65rem;
+}
+
+/* ── CANVAS ── */
+.canvas-wrap {
+  position: relative;
+}
+
+#gameCanvas {
+  display: block;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  box-shadow:
+    0 0 0 1px rgba(0,255,136,0.05),
+    0 0 20px rgba(0,255,136,0.1),
+    0 0 60px rgba(0,255,136,0.05),
+    inset 0 0 40px rgba(0,0,0,0.5);
+  background: var(--bg);
+}
+
+/* ── OVERLAY ── */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 10, 14, 0.88);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  backdrop-filter: blur(2px);
+  border-radius: 2px;
+  transition: opacity 0.3s;
+}
+
+.overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.overlay-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--neon-green);
+  text-shadow: 0 0 20px var(--neon-green);
+}
+
+.overlay-sub {
+  font-size: 0.75rem;
+  color: var(--dim);
+  letter-spacing: 0.1em;
+}
+
+.overlay-score {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--neon-blue);
+  text-shadow: 0 0 20px var(--neon-blue);
+}
+
+.btn {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--bg);
+  background: var(--neon-green);
+  border: none;
+  padding: 10px 28px;
+  border-radius: 2px;
+  cursor: pointer;
+  text-transform: uppercase;
+  box-shadow: 0 0 20px rgba(0,255,136,0.5);
+  transition: all 0.15s;
+}
+
+.btn:hover {
+  background: #fff;
+  box-shadow: 0 0 30px rgba(0,255,136,0.9);
+  transform: scale(1.04);
+}
+
+/* ── MOBILE D-PAD ── */
+.dpad {
+  display: none;
+  margin-top: 20px;
+  gap: 4px;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dpad-row {
+  display: flex;
+  gap: 4px;
+}
+
+.dpad-btn {
+  width: 52px;
+  height: 52px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--neon-green);
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.1s;
+  touch-action: manipulation;
+}
+
+.dpad-btn:active {
+  background: rgba(0,255,136,0.15);
+}
+
+@media (max-width: 700px) {
+  .game-wrapper { flex-direction: column; align-items: center; gap: 14px; }
+  .panel { flex-direction: row; width: auto; flex-wrap: wrap; justify-content: center; }
+  .stat-box, .controls-box { width: 130px; }
+  .controls-box { display: none; }
+  .dpad { display: flex; }
+  h1 { font-size: 1.3rem; }
+}
+
+/* ── SPEED INDICATOR ── */
+.speed-pip {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--neon-green);
+  box-shadow: 0 0 6px var(--neon-green);
+  margin-right: 3px;
+}
+
+.speed-pip.off {
+  background: var(--dim);
+  box-shadow: none;
+}
